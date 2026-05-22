@@ -1,0 +1,77 @@
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: 
+#   namespace: node1
+#   labels:
+#     app: 
+#     backstage.io/kubernetes-id: 
+# spec:
+#   replicas: 
+#   selector:
+#     matchLabels:
+#       app: 
+#   template:
+#     metadata:
+#       labels:
+#         app: 
+#     spec:
+#       containers:
+#       - name: 
+#         image: ""
+#         ports:
+#         - containerPort: 
+#           name: http
+#         env:
+#         - name: PORT
+#           value: ""
+#         - name: NODE_ENV
+#           value: "production"
+#         resources:
+#           requests:
+#             memory: "128Mi"
+#             cpu: "100m"
+#           limits:
+#             memory: "256Mi"
+#             cpu: "500m"
+#         livenessProbe:
+#           httpGet:
+#             path: /
+#             port: 
+#           initialDelaySeconds: 30
+#           periodSeconds: 10
+#         readinessProbe:
+#           httpGet:
+#             path: /
+#             port: 
+#           initialDelaySeconds: 10
+#           periodSeconds: 5
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node1
+  namespace: node1
+  labels:
+    app: node1
+    backstage.io/kubernetes-id: node1
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: node1
+
+  template:
+    metadata:
+      labels:
+        app: node1
+        backstage.io/kubernetes-id: node1
+
+    spec:
+      containers:
+        - name: node1
+          # image: .azurecr.io/node1:latest
+          image: devopsautomationacr.azurecr.io/node1:latest
+          ports:
+            - containerPort: 3000

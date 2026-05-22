@@ -1,0 +1,34 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: node1
+  description: Node.js app deployed on AKS.
+
+  annotations:
+    github.com/project-slug: saagarsvs007/node1
+    backstage.io/kubernetes-id: node1
+    backstage.io/kubernetes-namespace: node1
+    github.com/workflows: deploy-to-aks.yaml
+
+spec:
+  type: service
+  lifecycle: production
+  owner: development
+  system: aks-platform
+
+# apiVersion: backstage.io/v1alpha1
+# kind: Component
+# metadata:
+#   name: 
+#   description: Angular app created using Backstage and AKS
+
+#   annotations:
+#     github.com/project-slug: saagarsvs007/
+#     backstage.io/kubernetes-id: 
+#     backstage.io/kubernetes-namespace: node1
+
+# spec:
+#   type: service
+#   lifecycle: production
+#   owner: saagarsvs007
+#   system: aks-platform
